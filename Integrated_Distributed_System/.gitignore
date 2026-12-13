@@ -2,6 +2,8 @@
 __pycache__/
 *.py[cod]
 *.pyo
+.pytest_cache/
+.coverage
 
 # Virtual environments
 .venv/
@@ -14,6 +16,11 @@ venv/
 # Logs
 *.log
 logs/
+
+# Local SQLite runtime artifacts
+/data/*.db
+/data/*.db-shm
+/data/*.db-wal
 
 # IDE
 .idea/
