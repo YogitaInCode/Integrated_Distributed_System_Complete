@@ -10,8 +10,7 @@ from core.node_manager import start_all, start_node, stop_node
 
 
 
-st.set_page_config(page_title="Distributed Systems Lab", page_icon="🌐",
-
+st.set_page_config(page_title="Distributed Systems Lab",
                    layout="wide", initial_sidebar_state="expanded")
 
 
@@ -21,56 +20,277 @@ st.set_page_config(page_title="Distributed Systems Lab", page_icon="🌐",
 st.markdown("""
 
 <style>
-
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-
 html, body, [class*="css"] { font-family: 'Manrope', sans-serif; }
 
-.stApp { background: radial-gradient(circle at 8% 0%, #14243b 0, #0b1220 34%, #080d17 100%); color: #edf3ff; }
+:root {
+    color-scheme: light;
+    --primary-color: #315eb5;
+    --background-color: #f3f6fa;
+    --secondary-background-color: #ffffff;
+    --text-color: #172033;
+    --font: 'Manrope', sans-serif;
+}
 
-[data-testid="stHeader"] { background: transparent; }
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+[data-testid="stMainBlockContainer"] {
+    background: #f3f6fa;
+    color: #172033;
+}
+[data-testid="stHeader"] { background: rgba(243, 246, 250, 0.96); }
+[data-testid="stMainBlockContainer"] {
+    max-width: 1600px;
+    padding: 1.5rem clamp(1.25rem, 3vw, 3rem) 2rem;
+}
+[data-testid="stAppViewContainer"] h1,
+[data-testid="stAppViewContainer"] h2,
+[data-testid="stAppViewContainer"] h3,
+[data-testid="stAppViewContainer"] h4,
+[data-testid="stAppViewContainer"] p,
+[data-testid="stAppViewContainer"] label,
+[data-testid="stAppViewContainer"] [data-testid="stWidgetLabel"],
+[data-testid="stAppViewContainer"] [data-testid="stMarkdownContainer"] {
+    color: #25324a;
+}
+[data-testid="stAppViewContainer"] h1,
+[data-testid="stAppViewContainer"] h2,
+[data-testid="stAppViewContainer"] h3,
+[data-testid="stAppViewContainer"] h4 { letter-spacing: -0.02em; }
+[data-testid="stSidebar"] {
+    background: #111c2e;
+    border-right: 1px solid #27344b;
+}
+[data-testid="stSidebar"] [data-testid="stSidebarContent"] { padding: 1.4rem 1.1rem; }
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] { color: #e5edf8; }
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] { color: #aab8ca; }
+[data-testid="stSidebar"] hr { border-color: #29364d; }
+[data-testid="stSidebar"] .stButton > button {
+    min-height: 2.65rem;
+    background: #1c2a40;
+    border: 1px solid #334259;
+    color: #eef4fb;
+    transition: background 150ms ease, border-color 150ms ease;
+}
+[data-testid="stSidebar"] .stButton > button[kind="primary"] {
+    background: #315eb5;
+    border-color: #315eb5;
+    color: #ffffff;
+}
+[data-testid="stSidebar"] .stButton > button p { color: #eef4fb !important; }
+[data-testid="stSidebar"] .stButton > button[kind="primary"] p { color: #ffffff !important; }
+[data-testid="stSidebar"] .stButton > button:hover { background: #293b56; border-color: #58739b; }
+[data-testid="stSidebar"] .stButton > button[kind="primary"]:hover { background: #254c9a; }
+[data-testid="stSidebar"] code {
+    background: #0d1524;
+    border: 1px solid #29364d;
+    color: #c3d5f3;
+}
 
-[data-testid="stSidebar"] { background: #0c1524; border-right: 1px solid #1e3048; }
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(22px, 3vw, 34px);
+    border: 1px solid #d9e2ed;
+    border-radius: 16px;
+    background: linear-gradient(115deg, #ffffff 0%, #ffffff 66%, #edf3fc 100%);
+    box-shadow: 0 6px 24px rgba(33, 48, 74, 0.06);
+    margin-bottom: 20px;
+}
+.hero::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: #315eb5;
+}
+.hero h1 { color: #172033 !important; font-size: clamp(1.65rem, 3vw, 2.15rem); margin: 0 0 7px; font-weight: 800; letter-spacing: -0.03em; }
+.hero p { color: #58677d !important; margin: 0; font-size: 0.98rem; line-height: 1.6; }
+.eyebrow { display: none; }
 
-.block-container { padding-top: 2rem; max-width: 1450px; }
+.metric {
+    background: #ffffff;
+    border: 1px solid #dde5ef;
+    border-radius: 13px;
+    padding: 16px 18px;
+    min-height: 108px;
+    height: 100%;
+    box-shadow: 0 4px 14px rgba(33, 48, 74, 0.045);
+}
+.metric .label { color: #64738a; font-size: 0.73rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; line-height: 1.4; }
+.metric .value { color: #1c355e; font-size: clamp(1.35rem, 2vw, 1.75rem); font-weight: 800; margin: 6px 0 2px; line-height: 1.2; overflow-wrap: anywhere; }
 
-.hero { padding: 26px 30px; border: 1px solid #28415e; border-radius: 22px;
+.node-card {
+    background: #ffffff;
+    border: 1px solid #dde5ef;
+    border-radius: 13px;
+    padding: 18px;
+    min-height: 156px;
+    box-shadow: 0 4px 14px rgba(33, 48, 74, 0.045);
+}
+.node-card b { color: #172033; }
+.node-card h2 { color: #172033 !important; }
+.online { color: #18866d; font-weight: 800; }
+.offline { color: #c64b55; font-weight: 800; }
+.small-muted { color: #65748a; font-size: 0.82rem; }
 
-        background: linear-gradient(120deg, rgba(21,49,76,.95), rgba(13,25,43,.92));
+div[data-testid="stTabs"] {
+    background: #ffffff;
+    border: 1px solid #dde5ef;
+    border-radius: 13px;
+    padding: 4px 12px 0;
+    box-shadow: 0 4px 14px rgba(33, 48, 74, 0.04);
+    margin: 1.3rem 0 1rem;
+}
+div[data-testid="stTabs"] button,
+div[data-testid="stTabs"] [data-baseweb="tab"],
+div[data-testid="stTabs"] [data-baseweb="tab"] p { color: #526178 !important; font-weight: 700; }
+div[data-testid="stTabs"] button[aria-selected="true"],
+div[data-testid="stTabs"] [data-baseweb="tab"][aria-selected="true"],
+div[data-testid="stTabs"] [data-baseweb="tab"][aria-selected="true"] p { color: #244b91 !important; }
+div[data-testid="stTabs"] [data-baseweb="tab-highlight"] { background: #315eb5 !important; }
 
-        box-shadow: 0 18px 55px rgba(0,0,0,.22); margin-bottom: 22px; }
+.stButton > button {
+    min-height: 2.6rem;
+    border-radius: 9px;
+    border: 1px solid #cbd5e2;
+    background: #ffffff;
+    color: #25324a !important;
+    font-weight: 700;
+    transition: background 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+.stButton > button[kind="primary"] {
+    background: #315eb5;
+    border: 1px solid #315eb5;
+    color: #ffffff !important;
+    font-weight: 800;
+}
+.stButton > button p { color: #25324a !important; }
+.stButton > button[kind="primary"] p { color: #ffffff !important; }
+.stButton > button:not(:disabled):hover { background: #f0f4fa; border-color: #9bacc4; }
+.stButton > button[kind="primary"]:not(:disabled):hover { background: #254c9a; border-color: #254c9a; }
 
-.eyebrow { color: #66d9c2; letter-spacing: .18em; font-size: .72rem; font-weight: 800; }
+[data-testid="stAppViewContainer"] [data-testid="stWidgetLabel"],
+[data-testid="stAppViewContainer"] [data-testid="stWidgetLabel"] p,
+[data-testid="stAppViewContainer"] label,
+[data-testid="stAppViewContainer"] [data-testid="stMarkdownContainer"] p {
+    color: #34445c !important;
+}
+[data-testid="stAppViewContainer"] input,
+[data-testid="stAppViewContainer"] textarea,
+[data-testid="stAppViewContainer"] [role="combobox"],
+[data-testid="stAppViewContainer"] [data-baseweb="select"] > div,
+[data-testid="stAppViewContainer"] [data-baseweb="select"] > div > div,
+[data-testid="stAppViewContainer"] [data-baseweb="input"] > div {
+    background: #ffffff !important;
+    color: #172033 !important;
+    border-color: #cbd5e2 !important;
+}
+[data-testid="stAppViewContainer"] [role="group"] button[aria-haspopup="listbox"] {
+    background: #f5f7fb !important;
+    color: #526178 !important;
+    border: 1px solid #cbd5e2 !important;
+}
+[data-testid="stAppViewContainer"] [role="group"] button[aria-haspopup="listbox"] svg { fill: #526178; }
+[data-testid="stAppViewContainer"] [data-baseweb="select"] > div > div:last-child {
+    background: #f5f7fb !important;
+    border-left: 1px solid #d5deea !important;
+}
+[data-testid="stAppViewContainer"] input::placeholder,
+[data-testid="stAppViewContainer"] textarea::placeholder {
+    color: #78869a !important;
+    opacity: 1;
+}
+[data-testid="stAppViewContainer"] [data-baseweb="select"] svg { fill: #526178; }
+[data-testid="stAppViewContainer"] [role="listbox"],
+[data-testid="stAppViewContainer"] [role="option"] {
+    background: #ffffff;
+    color: #25324a;
+}
+[data-testid="stAppViewContainer"] [role="option"]:hover { background: #edf3fc; }
+[role="listbox"],
+[role="option"] { background: #ffffff !important; color: #25324a !important; }
+[role="option"]:hover,
+[role="option"][data-focused="true"] { background: #edf3fc !important; }
+[data-testid="stAppViewContainer"] [data-testid="stDataFrame"] {
+    border: 1px solid #d7e0eb;
+    border-radius: 11px;
+    overflow: hidden;
+}
+[data-testid="stAppViewContainer"] [data-testid="stAlert"] { border-radius: 10px; }
+[data-testid="stAppViewContainer"] [data-testid="stAlert"] p { color: #26364d !important; }
+[data-testid="stAppViewContainer"] [data-testid="stCaptionContainer"] { color: #65748a; }
+[data-testid="stAppViewContainer"] [data-testid="stTab"] {
+    color: #526178 !important;
+    border-radius: 9px 9px 0 0;
+}
+[data-testid="stAppViewContainer"] [data-testid="stTab"] p { color: #526178 !important; }
+[data-testid="stAppViewContainer"] [data-testid="stTab"][aria-selected="true"],
+[data-testid="stAppViewContainer"] [data-testid="stTab"][aria-selected="true"] p {
+    color: #244b91 !important;
+}
+[data-testid="stAppViewContainer"] [data-testid="stTab"]:hover { background: #f3f6fb; }
+[data-testid="stAppViewContainer"] .react-aria-SelectionIndicator { background: #315eb5 !important; }
 
-.hero h1 { color: #f5f8ff; font-size: 2.2rem; margin: 8px 0 4px; font-weight: 800; }
-
-.hero p { color: #a9bad0; margin: 0; font-size: 1rem; }
-
-.metric { background: #111e30; border: 1px solid #263c56; border-radius: 16px; padding: 17px 19px; min-height: 105px; }
-
-.metric .label { color: #91a8c2; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
-
-.metric .value { color: #f5f8ff; font-size: 1.85rem; font-weight: 800; margin-top: 4px; }
-
-.node-card { background: #111e30; border: 1px solid #263c56; border-radius: 16px; padding: 17px; }
-
-.online { color: #64e3b4; font-weight: 800; }
-
-.offline { color: #ff7e88; font-weight: 800; }
-
-.small-muted { color: #91a8c2; font-size: .82rem; }
-
-div[data-testid="stTabs"] button { color: #a9bad0; }
-
-div[data-testid="stTabs"] button[aria-selected="true"] { color: #67dec5; }
-
-.stButton > button[kind="primary"] { background: #19a98f; border: 0; color: #061a19; font-weight: 800; border-radius: 10px; }
-
-.stButton > button { border-radius: 10px; }
-
-div[data-testid="stForm"] { background: #111e30; padding: 18px; border: 1px solid #263c56; border-radius: 16px; }
-
+div[data-testid="stForm"] {
+    background: #ffffff;
+    padding: 18px;
+    border: 1px solid #dde5ef;
+    border-radius: 13px;
+    box-shadow: 0 4px 14px rgba(33, 48, 74, 0.04);
+}
+div[data-testid="stForm"] [data-testid="stFormSubmitButton"] { width: 100%; }
+div[data-testid="stForm"] [data-testid="stBaseButton-primaryFormSubmit"],
+div[data-testid="stForm"] [data-testid="stBaseButton-secondaryFormSubmit"] {
+    width: 100%;
+    min-height: 2.8rem;
+    border-radius: 9px;
+    font-weight: 800;
+}
+div[data-testid="stForm"] [data-testid="stBaseButton-primaryFormSubmit"] {
+    background: #315eb5 !important;
+    border: 1px solid #315eb5 !important;
+    color: #ffffff !important;
+}
+div[data-testid="stForm"] [data-testid="stBaseButton-primaryFormSubmit"] p {
+    color: #ffffff !important;
+}
+div[data-testid="stForm"] [data-testid="stBaseButton-secondaryFormSubmit"] {
+    background: #ffffff !important;
+    border: 1px solid #b54754 !important;
+    color: #a43542 !important;
+}
+div[data-testid="stForm"] [data-testid="stBaseButton-secondaryFormSubmit"] p {
+    color: #a43542 !important;
+}
+div[data-testid="stForm"] [data-testid="stBaseButton-primaryFormSubmit"]:hover {
+    background: #254c9a !important;
+}
+div[data-testid="stForm"] [data-testid="stBaseButton-secondaryFormSubmit"]:hover {
+    background: #fff1f2 !important;
+    border-color: #9c3440 !important;
+}
+div[data-testid="stForm"] [data-testid="stFormSubmitButton"] button:focus-visible {
+    outline: 3px solid #8aadeb;
+    outline-offset: 2px;
+}
 code, pre { font-family: 'DM Mono', monospace; }
+
+@media (max-width: 768px) {
+    [data-testid="stMainBlockContainer"] { padding: 1rem 1rem 1.5rem; }
+    .hero { padding: 22px 20px 22px 24px; }
+    .node-card { min-height: 0; }
+    div[data-testid="stTabs"] { padding-left: 4px; padding-right: 4px; }
+    div[data-testid="stTabs"] [role="tablist"] { flex-wrap: wrap; }
+    div[data-testid="stTabs"] [data-testid="stTab"] { padding: 0.55rem 0.5rem; }
+}
 
 </style>
 
@@ -122,11 +342,11 @@ def metric(label, value, note=""):
 
 with st.sidebar:
 
-    st.markdown("## 🌐 Control Center")
+    st.markdown("## Control Center")
 
     st.caption("LOCAL DISTRIBUTED CLUSTER")
 
-    if st.button("▶ Start all nodes", use_container_width=True, type="primary"):
+    if st.button("Start all nodes", use_container_width=True, type="primary"):
 
         results = start_all()
 
@@ -146,7 +366,7 @@ with st.sidebar:
 
         with start_col:
             if st.button(
-                f"▶ Start {node_name}",
+                f"Start {node_name}",
                 use_container_width=True,
                 key=f"start_node_{node_id}"
             ):
@@ -156,7 +376,7 @@ with st.sidebar:
 
         with stop_col:
             if st.button(
-                f"■ Stop {node_name}",
+                f"Stop {node_name}",
                 use_container_width=True,
                 key=f"stop_node_{node_id}"
             ):
@@ -172,7 +392,7 @@ with st.sidebar:
 
     st.caption("Node 1 coordinates writes. Nodes 2 and 3 maintain replicas.")
 
-    if st.button("↻ Refresh dashboard", use_container_width=True):
+    if st.button("Refresh dashboard", use_container_width=True):
 
         st.rerun()
 
@@ -187,8 +407,6 @@ online_count = sum(1 for s in statuses.values() if s.get("ok"))
 st.markdown("""
 
 <div class="hero">
-
-  <div class="eyebrow">DISTRIBUTED SYSTEMS • 5TH SEMESTER PROJECT</div>
 
   <h1>Integrated Distributed System</h1>
 
@@ -238,7 +456,7 @@ for idx, node_id in enumerate((1, 2, 3)):
 
         state_class = "online" if status.get("ok") else "offline"
 
-        state_text = "● ONLINE" if status.get("ok") else "● OFFLINE"
+        state_text = "ONLINE" if status.get("ok") else "OFFLINE"
 
         st.markdown(
 
@@ -250,7 +468,7 @@ for idx, node_id in enumerate((1, 2, 3)):
 
             f'<div class="small-muted">Lamport clock</div>'
 
-            f'<div style="margin-top:12px;color:#b7c8dc">Records: <b>{status.get("records","—")}</b></div>'
+            f'<div style="margin-top:12px;color:#526178">Records: <b>{status.get("records","—")}</b></div>'
 
             f'<div class="small-muted">127.0.0.1:{8100+node_id}</div></div>',
 
@@ -264,7 +482,7 @@ for idx, node_id in enumerate((1, 2, 3)):
 
 
 
-tabs = st.tabs(["🗂 Student records", "⏱ Lamport clocks & events", "🔁 Replication & recovery", "📘 How it works"])
+tabs = st.tabs(["Student records", "Lamport clocks & events", "Replication & recovery", "How it works"])
 
 
 
@@ -324,7 +542,11 @@ with tabs[0]:
 
             delete_id = st.text_input("Student ID to delete")
 
-            delete_submitted = st.form_submit_button("Delete and replicate")
+            delete_submitted = st.form_submit_button(
+                "Delete and replicate",
+                type="secondary",
+                use_container_width=True
+            )
 
         if delete_submitted:
 
@@ -578,7 +800,7 @@ with tabs[3]:
 
     st.write("For every local event, the node increments its own logical clock.")
 
-    st.latex(r"L := **\**&#x6D;ax(L, T) + 1")
+    st.latex(r"L := \max(L, T) + 1")
 
     st.write("When a node receives a message carrying timestamp T, it sets its clock to the maximum of its current value and T, then increments it.")
 
@@ -604,4 +826,4 @@ with tabs[3]:
 
 
 
-st.markdown("<div style='text-align:center;color:#7187a2;padding:24px 0 8px;font-size:.8rem'>DISTRIBUTED SYSTEMS LAB · PYTHON · TCP SOCKETS · SQLITE · STREAMLIT</div>", unsafe_allow_html=True)
+st.markdown("<div style='text-align:center;color:#7c899a;padding:24px 0 8px;font-size:.8rem'>DISTRIBUTED SYSTEMS LAB · PYTHON · TCP SOCKETS · SQLITE · STREAMLIT</div>", unsafe_allow_html=True)
